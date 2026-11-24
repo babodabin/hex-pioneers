@@ -1,5 +1,5 @@
 // 육각 개척단 오프라인 캐시
-const CACHE = 'hex-pioneers-v1';
+const CACHE = 'hex-pioneers-v2';
 const CORE = ['./index.html','./manifest.json','./icon-180.png','./icon-192.png','./icon-512.png'];
 
 self.addEventListener('install', event => {

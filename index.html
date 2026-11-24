@@ -35,10 +35,7 @@ button{font-family:var(--f-body);color:var(--ink);border:0;cursor:pointer;-webki
 button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 button:disabled{opacity:.38;cursor:default}
 
-header{display:flex;align-items:center;gap:10px;min-height:36px}
-header h1{font-family:var(--f-display);font-weight:400;font-size:20px;margin:0;flex:1;letter-spacing:.5px}
 .icon-btn{width:36px;height:36px;border-radius:10px;background:var(--panel2);font-size:18px;display:grid;place-items:center}
-#themeTag{font-size:12px;color:var(--muted)}
 
 #opps{display:flex;gap:6px}
 .opp{flex:1;min-width:0;background:var(--panel2);border-radius:12px;padding:5px 8px;border:2px solid transparent;position:relative}
@@ -61,8 +58,6 @@ header h1{font-family:var(--f-display);font-weight:400;font-size:20px;margin:0;f
 #status .l{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
 .row{display:grid;gap:6px}
-#build{grid-template-columns:repeat(4,1fr)}
-#acts2{grid-template-columns:1fr 1fr 1.3fr}
 .btn{background:var(--panel);border-radius:12px;padding:6px 4px;min-height:44px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font-family:var(--f-display);font-size:14px;box-shadow:0 3px 0 rgba(0,0,0,.25)}
 .btn small{font-family:var(--f-body);font-size:11px;letter-spacing:-1px}
 .btn.on{background:var(--accent);color:#222}
@@ -131,20 +126,89 @@ header h1{font-family:var(--f-display);font-weight:400;font-size:20px;margin:0;f
 .themeCard.sel{border-color:var(--accent)}
 .themeCard .e{font-size:24px;display:block}
 .themeCard small{display:block;font-family:var(--f-body);font-size:11px;color:var(--muted)}
+/* v2 layout: one top row (menu / players / help), full-bleed board, big prompt, 4 big buttons, big hand */
+body{font-size:17px}
+#app{gap:6px;padding-top:max(6px,env(safe-area-inset-top,0px))}
+#top{display:flex;gap:6px;align-items:stretch;min-height:50px}
+.icon-btn{width:44px;height:auto;min-height:44px;font-size:22px;border-radius:12px;flex:none}
+#opps{flex:1;min-width:0;gap:5px}
+.opp{padding:3px 4px;text-align:center;border-radius:12px}
+.opp .nm{justify-content:center;font-size:14px;gap:4px}
+.opp .nm i{width:11px;height:11px}
+.opp .pt{display:block;font-family:var(--f-display);font-size:19px;line-height:1.15;color:var(--accent)}
+.opp .pt small{font-size:13px;color:var(--muted)}
+.opp:first-child{flex:1.4}
+#boardWrap{margin:0 calc(-1*max(12px,env(safe-area-inset-left,0px)));background:var(--sea)}
+.die{width:42px;height:42px;font-size:27px;border-radius:11px}
+#diceBox{top:6px;right:8px;gap:5px}
+#status{padding:7px 12px;min-height:60px}
+#status .p{font-size:20px;line-height:1.25;word-break:keep-all}
+#status .l{font-size:15px}
+#acts{display:grid;grid-template-columns:1fr 1fr 1fr 1.7fr;gap:6px}
+.btn{min-height:60px;font-size:17px;border-radius:14px}
+.btn .ic{font-size:22px;line-height:1.1}
+.btn.main{font-size:20px}
+.btn.can{box-shadow:0 0 0 2px var(--accent),0 3px 0 rgba(0,0,0,.25)}
+.res{padding:5px 2px}
+.res .e{font-size:28px}
+.res .c{font-size:23px;line-height:1.1}
+.res .n{font-size:12px;white-space:nowrap}
+#home .logo{font-size:84px}
+#home h2{font-size:46px}
+#home p{font-size:18px;line-height:1.5;word-break:keep-all}
+#home .big{min-height:62px;font-size:23px;width:min(310px,100%)}
+#home .ver{font-size:13px}
+#sheetBody h3{font-size:25px}
+#sheetBody h4{font-size:18px}
+#sheetBody p,#sheetBody li{word-break:keep-all}
+.opt{font-size:18px;min-height:52px}
+.opt small{font-size:14px}
+.opts.five .opt{font-size:28px}
+.opts.five .opt small{font-size:13px}
+.themeCard{font-size:18px}
+.themeCard .e{font-size:30px}
+.themeCard small{font-size:14px}
+.wide{font-size:20px;min-height:56px}
+.step{grid-template-columns:44px 1fr 1fr}
+.step .e{font-size:30px}
+.stp button{width:46px;height:48px;font-size:26px}
+.stp b{font-size:22px}
+.resp{font-size:18px}
+.resp .small-btn,.cardrow button{font-size:18px;padding:11px 16px}
+.cardrow .e{font-size:34px}
+.cardrow small{font-size:15px}
+.log{font-size:16px}
+.rank{font-size:20px}
+.bld{display:flex;align-items:center;gap:10px;width:100%;box-sizing:border-box;text-align:left;background:var(--panel);border-radius:16px;padding:11px 14px;margin:8px 0;border:2px solid transparent;font-size:17px}
+.bld:disabled{opacity:1}
+.bld.ok{border-color:var(--accent)}
+.bld b{font-family:var(--f-display);font-weight:400;font-size:22px;display:block}
+.bld .cost{font-size:24px;letter-spacing:1px}
+.bld .why{font-size:15px;color:var(--muted)}
+.bld.ok .why{color:var(--accent)}
+.bld .go{margin-left:auto;flex:none;font-size:24px;color:var(--accent)}
+.pic{width:100%;display:block;border-radius:16px;background:rgba(0,0,0,.22);margin-bottom:10px}
+.man{min-height:150px;font-size:19px;word-break:keep-all}
+.man p{margin:6px 0}
+.man b{color:var(--accent);font-weight:400;font-family:var(--f-display)}
+.man .ln{display:flex;gap:10px;align-items:center;padding:7px 0;border-top:1px solid var(--line)}
+.man .ln .e{font-size:26px;min-width:38px;text-align:center}
+.man .num{flex:none;width:32px;height:32px;border-radius:50%;background:var(--accent);color:#222;display:grid;place-items:center;font-family:var(--f-display)}
+.nav{position:sticky;bottom:0;background:var(--bg);padding:8px 0;display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;margin-top:12px}
+.nav .wide{margin:0}
+.nav span{font-family:var(--f-display);color:var(--muted);font-size:17px}
 </style>
 </head>
 <body>
 <div id="app">
-  <header>
+  <div id="top">
     <button class="icon-btn" id="menuBtn" aria-label="메뉴">☰</button>
-    <h1 id="title">육각 개척단</h1>
-    <span id="themeTag"></span>
-  </header>
-  <div id="opps"></div>
-  <div id="boardWrap"><svg id="board" viewBox="-485 -555 970 1110" preserveAspectRatio="xMidYMid meet"></svg><div id="diceBox"></div></div>
+    <div id="opps"></div>
+    <button class="icon-btn" id="helpBtn" aria-label="도움말">❓</button>
+  </div>
+  <div id="boardWrap"><svg id="board" viewBox="-450 -518 900 1036" preserveAspectRatio="xMidYMid meet"></svg><div id="diceBox"></div></div>
   <div id="status"></div>
-  <div class="row" id="build"></div>
-  <div class="row" id="acts2"></div>
+  <div id="acts"></div>
   <div id="hand"></div>
 </div>
 
@@ -154,7 +218,7 @@ header h1{font-family:var(--f-display);font-weight:400;font-size:20px;margin:0;f
   <p>육각 땅에서 자원을 모으고, 바꾸고, 지어서<br>먼저 목표 점수를 채우세요!</p>
   <button class="big pri" id="contBtn" hidden>이어하기</button>
   <button class="big" id="newBtn">새 게임</button>
-  <button class="big" id="rulesBtn">규칙</button>
+  <button class="big" id="rulesBtn">📖 설명서</button>
   <div class="ver" id="ver"></div>
 </div>
 
@@ -162,7 +226,7 @@ header h1{font-family:var(--f-display);font-weight:400;font-size:20px;margin:0;f
 
 <script>
 'use strict';
-const APP_VERSION = 'v1';
+const APP_VERSION = 'v2';
 const KEY = 'hex-pioneers-v1';
 
 /* ---------- themes: only names, emoji and colors change; rules are the same ---------- */
@@ -268,6 +332,8 @@ function newGame(o){
   mode=null; prevRes=null; resultSeen=false;
   log(`${subj(first)} 먼저 시작해요. 처음엔 ${josa(T().town,'과','와')} ${josa(T().road,'을','를')} 두 번씩 놓아요.`);
   closeSheet(); showGame(); after();
+  let seen=true; try { seen=localStorage.getItem(KEY+'-man'); localStorage.setItem(KEY+'-man','1'); } catch(e){}
+  if (!seen) openManual(0);
 }
 
 /* ---------- rules ---------- */
@@ -350,6 +416,7 @@ function setupRoad(e){
 function startTurn(){
   G.phase='roll'; G.played=false; G.free=0; G.acts=0; G.trades=0; G.ptrades={}; G.turn++; mode=null;
   P(G.cur).cards.forEach(c=>c.fresh=false);
+  checkWin();
 }
 function doRoll(){
   const a=1+rnd(6), b=1+rnd(6), s=a+b; G.dice=[a,b]; rollAt=Date.now();
@@ -531,9 +598,10 @@ function aiStep(){
   else if (G.phase==='main') { if (!aiAct(p)) { log(`${P(p).name} 차례 끝`); endTurn(); } }
   after();
 }
+const PAUSE=['manual','help','menu','log','new','players']; // the game waits while these are open
 function schedule(){
   clearTimeout(timer);
-  if (!G || homeOpen || G.phase==='over') return;
+  if (!G || homeOpen || G.phase==='over' || PAUSE.includes(sheetKind)) return;
   const need = G.phase==='discard' ? G.pending.some(i=>P(i).ai) : P(G.cur).ai;
   if (need) timer=setTimeout(aiStep, SPEEDS[set.speed]||600);
 }
@@ -545,7 +613,7 @@ function applyTheme(){
   const t=T(), s=document.documentElement.style;
   s.setProperty('--bg',t.ui.bg); s.setProperty('--panel',t.ui.panel); s.setProperty('--accent',t.ui.accent);
   document.querySelector('meta[name=theme-color]').setAttribute('content',t.ui.bg);
-  $('#themeTag').textContent=t.icon+' '+t.name; $('#homeLogo').textContent=t.icon;
+  $('#homeLogo').textContent=t.icon;
 }
 function targets(){
   const t={v:new Set(),e:new Set(),h:new Set()};
@@ -563,60 +631,15 @@ function targets(){
 }
 const pt = (x,y) => x.toFixed(1)+','+y.toFixed(1);
 function house(x,y,c,city){
-  const P_ = city ? [[-24,14],[24,14],[24,-4],[6,-4],[6,-14],[-9,-28],[-24,-14]] : [[-16,10],[16,10],[16,-6],[0,-20],[-16,-6]];
+  const P_ = city ? [[-36,24],[36,24],[36,-4],[10,-4],[10,-20],[-13,-42],[-36,-20]] : [[-24,18],[24,18],[24,-8],[0,-30],[-24,-8]];
   return `<polygon points="${P_.map(([a,b])=>pt(x+a,y+b)).join(' ')}" fill="${c}" stroke="#fff" stroke-width="4" stroke-linejoin="round"/>`;
-}
-function renderBoard(){
-  const t=T(), tg=targets(), parts=[];
-  const big=[0,1,2,3,4,5].map(k=>{ const a=Math.PI/3*k-Math.PI/2; return pt(545*Math.cos(a),545*Math.sin(a)); }).join(' ');
-  parts.push(`<polygon points="${big}" fill="${t.sea}" stroke="${t.seaEdge}" stroke-width="14" stroke-linejoin="round"/>`);
-  if (t.stars) { let s=7; const r=()=>{ s=(s*9301+49297)%233280; return s/233280; };
-    for (let k=0;k<40;k++){ const a=r()*Math.PI*2, d=420+r()*100; parts.push(`<circle cx="${(Math.cos(a)*d*.86).toFixed(0)}" cy="${(Math.sin(a)*d).toFixed(0)}" r="${(1.5+r()*3).toFixed(1)}" fill="#fff" opacity=".7"/>`); } }
-  // ports
-  G.ports.forEach(po=>{ const E=B.edges[po.e], [mx,my]=B.mid(po.e), h=B.hexes[E.h[0]], dx=mx-h.x, dy=my-h.y, d=Math.hypot(dx,dy);
-    const px=mx+dx/d*62, py=my+dy/d*62, a=B.verts[E.a], b=B.verts[E.b];
-    parts.push(`<line x1="${px}" y1="${py}" x2="${a.x}" y2="${a.y}" stroke="#f6efe0" stroke-width="7" opacity=".75"/><line x1="${px}" y1="${py}" x2="${b.x}" y2="${b.y}" stroke="#f6efe0" stroke-width="7" opacity=".75"/>`);
-    parts.push(`<circle cx="${px}" cy="${py}" r="30" fill="#fbf6ea" stroke="#5a4a3a" stroke-width="3"/>`);
-    parts.push(po.r<0 ? `<text x="${px}" y="${py+1}" font-size="22" font-weight="700" fill="#4a3a2a" text-anchor="middle" dominant-baseline="central">3:1</text>`
-      : `<text x="${px}" y="${py-7}" font-size="22" text-anchor="middle" dominant-baseline="central">${rn(po.r)}</text><text x="${px}" y="${py+16}" font-size="15" font-weight="700" fill="#4a3a2a" text-anchor="middle" dominant-baseline="central">2:1</text>`);
-  });
-  // tiles
-  const flash = lastHit && Date.now()-lastHit.t<1500 ? lastHit.n : 0;
-  G.hex.forEach((hx,i)=>{ const h=B.hexes[i], info=hx.t<0?t.empty:t.res[hx.t];
-    const poly=h.v.map(v=>pt(h.x+(B.verts[v].x-h.x)*.95, h.y+(B.verts[v].y-h.y)*.95)).join(' ');
-    const sel=tg.h.has(i);
-    parts.push(`<g class="hx${flash&&hx.n===flash&&i!==G.robber?' flash':''}"><polygon points="${poly}" fill="${info.c}" stroke="${sel?'#fff':'rgba(0,0,0,.25)'}" stroke-width="${sel?7:3}" stroke-linejoin="round" ${sel?'class="tgt"':''}/></g>`);
-    parts.push(`<text x="${h.x}" y="${h.y-40}" font-size="40" text-anchor="middle" dominant-baseline="central">${info.e}</text>`);
-    if (hx.n) { const red=hx.n===6||hx.n===8;
-      parts.push(`<circle cx="${h.x}" cy="${h.y+20}" r="31" fill="#fbf3df" stroke="rgba(0,0,0,.3)" stroke-width="2"/>`);
-      parts.push(`<text x="${h.x}" y="${h.y+15}" font-size="34" font-family="Jua,sans-serif" fill="${red?'#d0302a':'#2c2620'}" text-anchor="middle" dominant-baseline="central">${hx.n}</text>`);
-      const k=pips(hx.n); for (let d=0;d<k;d++) parts.push(`<circle cx="${h.x+(d-(k-1)/2)*8}" cy="${h.y+40}" r="3" fill="${red?'#d0302a':'#2c2620'}"/>`);
-    }
-    if (i===G.robber) parts.push(`<circle cx="${h.x}" cy="${h.y+20}" r="36" fill="rgba(20,20,30,.72)"/><text x="${h.x}" y="${h.y+21}" font-size="44" text-anchor="middle" dominant-baseline="central">${t.robber.e}</text>`);
-  });
-  // roads
-  G.eOwn.forEach((o,e)=>{ if (o<0) return; const a=B.verts[B.edges[e].a], b=B.verts[B.edges[e].b];
-    const x1=a.x+(b.x-a.x)*.18, y1=a.y+(b.y-a.y)*.18, x2=b.x+(a.x-b.x)*.18, y2=b.y+(a.y-b.y)*.18;
-    parts.push(`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#fff" stroke-width="19" stroke-linecap="round"/><line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${COLORS[o]}" stroke-width="12" stroke-linecap="round"/>`); });
-  tg.e.forEach(e=>{ const a=B.verts[B.edges[e].a], b=B.verts[B.edges[e].b];
-    parts.push(`<line class="tgt" x1="${a.x+(b.x-a.x)*.2}" y1="${a.y+(b.y-a.y)*.2}" x2="${b.x+(a.x-b.x)*.2}" y2="${b.y+(a.y-b.y)*.2}" stroke="#fff" stroke-width="13" stroke-linecap="round" stroke-dasharray="3 18"/>`); });
-  // buildings
-  G.vOwn.forEach((o,v)=>{ if (o>=0) parts.push(house(B.verts[v].x,B.verts[v].y,COLORS[o],G.vCity[v])); });
-  tg.v.forEach(v=>{ const x=B.verts[v].x, y=B.verts[v].y;
-    parts.push(`<circle class="tgt" cx="${x}" cy="${y}" r="17" fill="rgba(255,255,255,.9)" stroke="${COLORS[0]}" stroke-width="5"/>`); });
-  $('#board').innerHTML=parts.join('');
-}
-function renderOpps(){
-  $('#opps').innerHTML=G.players.map((pl,i)=>i===0?'':`<div class="opp${G.cur===i&&G.phase!=='over'?' turn':''}" style="--pc:${COLORS[i]}">
-    <div class="nm"><i></i>${pl.name}<b>⭐${vpPub(i)}</b></div>
-    <div class="st"><span>🃏${sum(pl.res)}</span><span>🎴${pl.cards.length}</span><span>🛡️${pl.knights}</span><span>🛤️${G.roadLens[i]||0}</span>${G.longest===i?'<span class="badge">긴길</span>':''}${G.army===i?'<span class="badge">수호</span>':''}</div></div>`).join('');
 }
 function prompt_(){
   const t=T();
   if (G.phase==='over') return G.winner===0 ? '🎉 승리! 축하해요' : `🏁 ${P(G.winner).name} 승리`;
   if (G.phase==='discard') return G.pending.includes(0) ? `카드가 많아요! ${G.need[0]}장을 버리세요` : '다른 사람들이 카드를 버리는 중…';
   if (G.cur!==0) return `${P(G.cur).name}의 차례…`;
-  if (G.phase==='setup') return G.setup.stage==='town' ? `${josa(t.town,'을','를')} 지을 곳을 누르세요 (점)` : `${josa(t.road,'을','를')} 놓을 곳을 누르세요`;
+  if (G.phase==='setup') return G.setup.stage==='town' ? `${josa(t.town,'을','를')} 지을 곳을 누르세요 ★` : `${josa(t.road,'을','를')} 놓을 곳을 누르세요`;
   if (G.phase==='roll') return '주사위를 굴리세요 🎲';
   if (G.phase==='robber') return `${josa(t.robber.n,'을','를')} 옮길 땅을 누르세요 ${t.robber.e}`;
   if (G.phase==='steal') return '누구에게서 가져올까요?';
@@ -624,36 +647,13 @@ function prompt_(){
   if (mode==='road') return `${josa(t.road,'을','를')} 놓을 곳을 누르세요`;
   if (mode==='town') return `${josa(t.town,'을','를')} 지을 곳을 누르세요`;
   if (mode==='city') return `${josa(t.city,'으로','로')} 바꿀 ${josa(t.town,'을','를')} 누르세요`;
-  return '짓거나, 교환하거나, 턴을 끝내세요';
+  return ['road','town','city','card'].some(k=>!whyNot(k)) ? '지을 수 있어요! 🔨' : '교환하거나 턴을 끝내세요';
 }
 function renderStatus(){
   $('#status').innerHTML=`<div class="p">${prompt_()}</div><div class="l">${G.log[G.log.length-1]||''}</div>`;
   $('#diceBox').innerHTML = G.dice ? G.dice.map(d=>`<div class="die${Date.now()-rollAt<600?' roll':''}">${d}</div>`).join('') : '';
 }
 function costStr(k){ return COST[k].map((c,i)=>rn(i).repeat(c)).join(''); }
-function renderActions(){
-  const t=T(), my=G.cur===0 && G.phase==='main' && G.free===0, pl=P(0);
-  const b=(k,label,ok)=>`<button class="btn${mode===k?' on':''}" data-b="${k}" ${ok||mode===k?'':'disabled'}>${label}<small>${costStr(k)}</small></button>`;
-  $('#build').innerHTML =
-    b('road',t.road, my && afford(0,'road') && pl.left.road>0 && validRoads(0).length>0) +
-    b('town',t.town, my && afford(0,'town') && pl.left.town>0 && validTowns(0).length>0) +
-    b('city',t.city, my && afford(0,'city') && pl.left.city>0 && validCities(0).length>0) +
-    b('card','카드', my && afford(0,'card') && G.deck.length>0);
-  let main;
-  if (G.phase==='over') main=`<button class="btn main" data-b="result">결과 보기</button>`;
-  else if (G.cur===0 && G.phase==='roll') main=`<button class="btn main" data-b="roll">🎲 굴리기</button>`;
-  else if (G.cur===0 && G.phase==='main') main=`<button class="btn main" data-b="end" ${G.free>0?'disabled':''}>턴 끝 ▶</button>`;
-  else main=`<button class="btn" disabled>기다리는 중…</button>`;
-  $('#acts2').innerHTML = `<button class="btn" data-b="trade" ${my?'':'disabled'}>🔄 교환</button>
-    <button class="btn" data-b="cards">🎴 내 카드 ${pl.cards.length}</button>${main}`;
-}
-function renderHand(){
-  const pl=P(0), t=T();
-  $('#hand').innerHTML = pl.res.map((c,r)=>`<div class="res${c?'':' zero'}${prevRes&&c>prevRes[r]?' up':''}"><div class="e">${t.res[r].e}</div><div class="c">${c}</div><div class="n">${t.res[r].n}</div></div>`).join('')
-    + `<div class="me"><b>⭐${vpAll(0)}<small style="font-size:12px;color:var(--muted)">/${G.target}</small></b><span>${G.longest===0?'긴길 ':''}${G.army===0?'수호 ':''}🛤️${G.roadLens[0]||0} 🛡️${pl.knights}</span></div>`;
-  const pr=prevRes; prevRes=pl.res.slice();
-  if (pr && pl.res.some((c,r)=>c>pr[r])) setTimeout(()=>document.querySelectorAll('.res.up').forEach(el=>el.classList.remove('up')),900);
-}
 function render(){
   if (!G) return;
   applyTheme(); renderOpps(); renderBoard(); renderStatus(); renderActions(); renderHand();
@@ -661,6 +661,168 @@ function render(){
   if (G.phase==='over' && !resultSeen) showResult();
   else if (G.phase==='discard' && G.pending.includes(0) && sheetKind!=='discard') showDiscard();
   else if (G.phase==='steal' && G.cur===0 && sheetKind!=='steal') showSteal();
+}
+
+function renderBoard(){
+  const t=T(), tg=targets(), parts=[];
+  document.documentElement.style.setProperty('--sea',t.sea);
+  if (t.stars) { let s=7; const r=()=>{ s=(s*9301+49297)%233280; return s/233280; };
+    for (let k=0;k<60;k++) parts.push(`<circle cx="${(r()*1000-500).toFixed(0)}" cy="${(r()*1100-550).toFixed(0)}" r="${(1.5+r()*3).toFixed(1)}" fill="#fff" opacity=".6"/>`); }
+  // ports
+  G.ports.forEach(po=>{ const E=B.edges[po.e], [mx,my]=B.mid(po.e), h=B.hexes[E.h[0]], dx=mx-h.x, dy=my-h.y, d=Math.hypot(dx,dy);
+    const px=Math.max(-411,Math.min(411,mx+dx/d*46)), py=my+dy/d*46, a=B.verts[E.a], b=B.verts[E.b];
+    parts.push(`<path d="M${a.x} ${a.y}L${px} ${py}L${b.x} ${b.y}" fill="none" stroke="#f6efe0" stroke-width="9" opacity=".8"/>`);
+    parts.push(`<circle cx="${px}" cy="${py}" r="35" fill="#fbf6ea" stroke="#5a4a3a" stroke-width="3"/>`);
+    parts.push(po.r<0 ? `<text x="${px}" y="${py+2}" font-size="30" font-family="Jua,sans-serif" fill="#4a3a2a" text-anchor="middle" dominant-baseline="central">3:1</text>`
+      : `<text x="${px}" y="${py-10}" font-size="30" text-anchor="middle" dominant-baseline="central">${rn(po.r)}</text><text x="${px}" y="${py+18}" font-size="23" font-family="Jua,sans-serif" fill="#4a3a2a" text-anchor="middle" dominant-baseline="central">2:1</text>`);
+  });
+  // tiles
+  const flash = lastHit && Date.now()-lastHit.t<1500 ? lastHit.n : 0;
+  G.hex.forEach((hx,i)=>{ const h=B.hexes[i], info=hx.t<0?t.empty:t.res[hx.t];
+    const poly=h.v.map(v=>pt(h.x+(B.verts[v].x-h.x)*.96, h.y+(B.verts[v].y-h.y)*.96)).join(' ');
+    const sel=tg.h.has(i);
+    parts.push(`<g class="hx${flash&&hx.n===flash&&i!==G.robber?' flash':''}"><polygon points="${poly}" fill="${info.c}" stroke="${sel?'#fff':'rgba(0,0,0,.25)'}" stroke-width="${sel?8:3}" stroke-linejoin="round" ${sel?'class="tgt"':''}/></g>`);
+    parts.push(`<text x="${h.x}" y="${h.y-(hx.n?38:30)}" font-size="54" text-anchor="middle" dominant-baseline="central">${info.e}</text>`);
+    if (hx.n) { const red=hx.n===6||hx.n===8;
+      parts.push(`<circle cx="${h.x}" cy="${h.y+32}" r="37" fill="#fbf3df" stroke="rgba(0,0,0,.3)" stroke-width="2"/>`);
+      parts.push(`<text x="${h.x}" y="${h.y+34}" font-size="50" font-family="Jua,sans-serif" fill="${red?'#d0302a':'#2c2620'}" text-anchor="middle" dominant-baseline="central">${hx.n}</text>`);
+    }
+    if (i===G.robber) parts.push(`<circle cx="${h.x}" cy="${h.y+32}" r="41" fill="rgba(20,20,30,.82)"/><text x="${h.x}" y="${h.y+33}" font-size="54" text-anchor="middle" dominant-baseline="central">${t.robber.e}</text>`);
+  });
+  // roads
+  G.eOwn.forEach((o,e)=>{ if (o<0) return; const a=B.verts[B.edges[e].a], b=B.verts[B.edges[e].b];
+    const x1=a.x+(b.x-a.x)*.2, y1=a.y+(b.y-a.y)*.2, x2=b.x+(a.x-b.x)*.2, y2=b.y+(a.y-b.y)*.2;
+    parts.push(`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#fff" stroke-width="26" stroke-linecap="round"/><line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${COLORS[o]}" stroke-width="17" stroke-linecap="round"/>`); });
+  tg.e.forEach(e=>{ const a=B.verts[B.edges[e].a], b=B.verts[B.edges[e].b];
+    const L=`x1="${a.x+(b.x-a.x)*.25}" y1="${a.y+(b.y-a.y)*.25}" x2="${b.x+(a.x-b.x)*.25}" y2="${b.y+(a.y-b.y)*.25}"`;
+    parts.push(`<line class="tgt" ${L} stroke="${COLORS[0]}" stroke-width="27" stroke-linecap="round"/><line class="tgt" ${L} stroke="#fff" stroke-width="17" stroke-linecap="round"/>`); });
+  // buildings
+  G.vOwn.forEach((o,v)=>{ if (o>=0) parts.push(house(B.verts[v].x,B.verts[v].y,COLORS[o],G.vCity[v])); });
+  // building targets: in setup only the three best corners are big stars, the rest are small dots
+  const setup=G.phase==='setup', best=setup ? [...tg.v].sort((a,b)=>plainScore(b)-plainScore(a)).slice(0,3) : [...tg.v];
+  tg.v.forEach(v=>{ const x=B.verts[v].x, y=B.verts[v].y;
+    if (!best.includes(v)) { parts.push(`<circle cx="${x}" cy="${y}" r="12" fill="#fff" opacity=".8"/>`); return; }
+    parts.push(`<circle class="tgt" cx="${x}" cy="${y}" r="${setup?36:29}" fill="${setup?'#ffe27a':'#fff'}" stroke="${COLORS[0]}" stroke-width="7"/>`);
+    if (setup) parts.push(`<text x="${x}" y="${y+2}" font-size="44" fill="#8a5a00" text-anchor="middle" dominant-baseline="central">★</text>`); });
+  $('#board').innerHTML=parts.join('');
+}
+function plainScore(v){ const ts=new Set(); let s=0; B.verts[v].h.forEach(h=>{ const x=G.hex[h]; if (x.t>=0){ s+=pips(x.n); ts.add(x.t); } }); return s+ts.size*.7; }
+function renderOpps(){
+  $('#opps').innerHTML=G.players.map((pl,i)=>`<button class="opp${G.cur===i&&G.phase!=='over'?' turn':''}" style="--pc:${COLORS[i]}" onclick="showPlayers()">
+    <span class="nm"><i></i>${pl.name}</span><span class="pt">⭐${i?vpPub(i):vpAll(0)}${i?'':`<small>/${G.target}</small>`}</span></button>`).join('');
+}
+function renderActions(){
+  const my=G.cur===0 && G.phase==='main' && G.free===0;
+  const can=['road','town','city','card'].some(k=>!whyNot(k));
+  const pl=P(0), cardOk=G.cur===0 && !G.played && G.free===0 && pl.cards.some(c=>!c.fresh && c.k!=='vp' && (G.phase==='main'||(c.k==='knight'&&G.phase==='roll')));
+  let main;
+  if (G.phase==='over') main=`<button class="btn main" data-b="result">결과 보기</button>`;
+  else if (mode) main=`<button class="btn" data-b="cancel">✕ 취소</button>`;
+  else if (G.cur===0 && G.phase==='roll') main=`<button class="btn main" data-b="roll">🎲 굴리기</button>`;
+  else if (G.cur===0 && G.phase==='main' && G.free===0) main=`<button class="btn main" data-b="end">턴 끝 ▶</button>`;
+  else if (G.cur===0) main=`<button class="btn" disabled>판을 눌러요</button>`;
+  else main=`<button class="btn" disabled>기다려요…</button>`;
+  $('#acts').innerHTML = `<button class="btn${can?' can':''}" data-b="build"><span class="ic">🔨</span>짓기</button>
+    <button class="btn" data-b="trade" ${my?'':'disabled'}><span class="ic">🔄</span>교환</button>
+    <button class="btn${cardOk?' can':''}" data-b="cards"><span class="ic">🎴</span>카드${pl.cards.length?' '+pl.cards.length:''}</button>${main}`;
+}
+function renderHand(){
+  const pl=P(0), t=T();
+  $('#hand').innerHTML = pl.res.map((c,r)=>`<div class="res${c?'':' zero'}${prevRes&&c>prevRes[r]?' up':''}"><div class="e">${t.res[r].e}</div><div class="c">${c}</div><div class="n">${t.res[r].n}</div></div>`).join('');
+  const pr=prevRes; prevRes=pl.res.slice();
+  if (pr && pl.res.some((c,r)=>c>pr[r])) setTimeout(()=>document.querySelectorAll('.res.up').forEach(el=>el.classList.remove('up')),900);
+}
+/* why a build is not possible right now; '' means it is possible */
+function whyNot(k){
+  const t=T(), pl=P(0);
+  if (G.phase==='over') return '게임이 끝났어요';
+  if (G.phase==='setup') return '지금은 시작 준비 중이에요';
+  if (G.cur!==0) return `지금은 ${P(G.cur).name} 차례예요`;
+  if (G.phase==='roll') return '먼저 주사위를 굴리세요';
+  if (G.phase!=='main' || G.free>0) return '먼저 하던 일을 끝내세요';
+  if (k==='card' ? !G.deck.length : pl.left[k]<=0) return '남은 게 없어요';
+  const need=missing(0,k).map((n,r)=>n?`${t.res[r].e} ${n}장`:'').filter(Boolean);
+  if (need.length) return `${need.join(', ')} 더 필요해요`;
+  if (k==='road' && !validRoads(0).length) return '놓을 자리가 없어요';
+  if (k==='town' && !validTowns(0).length) return `자리가 없어요. ${josa(t.road,'을','를')} 더 이으세요`;
+  if (k==='city' && !validCities(0).length) return `바꿀 ${josa(t.town,'이','가')} 없어요`;
+  return '';
+}
+function showBuild(){
+  const t=T(), info={road:'집을 지을 곳까지 이어요',town:'1점 · 자원 1장씩 받아요',city:'2점 · 자원 2장씩 받아요',card:'특별한 힘이 생겨요'};
+  const nm={road:t.road,town:t.town,city:t.city,card:'카드 뽑기'};
+  openSheet('build','<h3>🔨 무엇을 지을까요?</h3>'+['road','town','city','card'].map(k=>{ const w=whyNot(k);
+    return `<button class="bld${w?'':' ok'}" ${w?'disabled':`onclick="pickBuild('${k}')"`}><span><b>${nm[k]}</b><span class="cost">${costStr(k)}</span><br><span class="why">${w?'🔒 '+w:'✅ '+info[k]}</span></span>${w?'':'<span class="go">▶</span>'}</button>`; }).join('')
+    +'<button class="wide sub" onclick="closeSheet();render()">닫기</button>');
+}
+function pickBuild(k){ if (whyNot(k)) return; closeSheet(); if (k==='card') { buyCard(0); after(); } else { mode=k; render(); } }
+function showPlayers(){
+  openSheet('players','<h3>👥 모두의 상황</h3>'+G.players.map((pl,i)=>`<div class="cardrow"><i style="width:16px;height:16px;border-radius:50%;flex:none;background:${COLORS[i]}"></i><div><b>${pl.name} ⭐${i?vpPub(i):vpAll(0)}</b>
+    <small>자원 ${sum(pl.res)}장 · 카드 ${pl.cards.length}장</small><small>이어진 ${T().road} ${G.roadLens[i]||0}개${G.longest===i?' 🏆+2점':''} · 수호대 ${pl.knights}번${G.army===i?' 🏆+2점':''}</small></div></div>`).join('')
+    +'<button class="wide sub" onclick="closeSheet();render()">닫기</button>');
+}
+
+/* ---------- manual (pictures use the current theme) ---------- */
+let manPage=0;
+function mHex(cx,cy,R,r,n){
+  const i=r<0?T().empty:T().res[r];
+  const ps=[0,1,2,3,4,5].map(k=>pt(cx+R*Math.cos(k*Math.PI/3),cy+R*Math.sin(k*Math.PI/3))).join(' ');
+  return `<polygon points="${ps}" fill="${i.c}" stroke="rgba(0,0,0,.3)" stroke-width="2"/><text x="${cx}" y="${cy-R*.36}" font-size="${R*.5}" text-anchor="middle" dominant-baseline="central">${i.e}</text>`+
+    (n?`<circle cx="${cx}" cy="${cy+R*.32}" r="${R*.33}" fill="#fbf3df"/><text x="${cx}" y="${cy+R*.34}" font-size="${R*.44}" font-family="Jua,sans-serif" fill="${n===6||n===8?'#d0302a':'#2c2620'}" text-anchor="middle" dominant-baseline="central">${n}</text>`:'');
+}
+const mT=(x,y,s,txt,c='#fff')=>`<text x="${x}" y="${y}" font-size="${s}" font-family="Jua,sans-serif" fill="${c}" text-anchor="middle" dominant-baseline="central">${txt}</text>`;
+const mL=(x1,y1,x2,y2,c)=>`<path d="M${x1} ${y1}L${x2} ${y2}" stroke="#fff" stroke-width="13" stroke-linecap="round"/><path d="M${x1} ${y1}L${x2} ${y2}" stroke="${c}" stroke-width="8" stroke-linecap="round"/>`;
+const mPic=s=>`<svg class="pic" viewBox="0 0 320 160">${s}</svg>`;
+const mLn=(e,s)=>`<div class="ln"><span class="e">${e}</span><span>${s}</span></div>`;
+const mNum=(n,s)=>`<div class="ln"><span class="num">${n}</span><span>${s}</span></div>`;
+function manPages(){
+  const t=T(), me=COLORS[0], r=t.res, goal=G&&!homeOpen?G.target:set.target;
+  const hs=(x,y,c,city)=>`<g transform="translate(${x} ${y}) scale(.6)">${house(0,0,c,city)}</g>`;
+  return [
+   ['이기는 법', mPic(mT(160,56,56,'⭐ '+goal+'점',t.ui.accent)+mT(160,118,24,'먼저 모으면 승리!')),
+    `<p>집을 지어서 점수를 모아요.</p>${mLn('🏠',`${t.town} = <b>1점</b>`)}${mLn('🏰',`${t.city} = <b>2점</b>`)}`],
+   ['처음에 할 일', mPic(mHex(125,80,62,0,8)+mL(181,90,162,123,me)+hs(187,80,me)+mT(230,40,18,'① '+t.town)+mT(240,125,18,'② '+t.road)),
+    `${mNum(1,`<b>★</b> 자리를 눌러 ${josa(t.town,'을','를')} 지어요. ★은 좋은 자리 추천이에요.`)}${mNum(2,`흰 막대를 눌러 ${josa(t.road,'을','를')} 놓아요.`)}<p>이걸 두 번 하면 게임이 시작돼요.</p>`],
+   ['내 차례 3단계', mPic(['🎲','🔨','▶'].map((e,i)=>`<circle cx="${60+i*100}" cy="66" r="38" fill="${t.ui.accent}"/>`+mT(60+i*100,68,36,e,'#222')+mT(60+i*100,130,20,['굴리기','짓기·교환','턴 끝'][i])).join('')+mT(110,66,28,'›')+mT(210,66,28,'›')),
+    `${mNum(1,'<b>🎲 굴리기</b>를 눌러요.')}${mNum(2,'자원이 있으면 <b>짓기</b>나 <b>교환</b>을 해요. 안 해도 돼요.')}${mNum(3,'<b>턴 끝</b>을 눌러요.')}`],
+   ['자원 받기', mPic(mT(52,66,44,'🎲')+mT(52,118,24,'합이 8')+mHex(165,80,62,0,8)+hs(227,80,me)+mT(280,80,28,r[0].e+'+1')),
+    `<p>주사위 합과 <b>같은 숫자 땅</b>에서 자원이 나와요.</p>${mLn('🏠',`내 ${josa(t.town,'이','가')} 붙어 있으면 <b>1장</b>`)}${mLn('🏰',`내 ${josa(t.city,'이','가')} 붙어 있으면 <b>2장</b>`)}<p><b>빨간 숫자 6·8</b>은 자주 나와요. 다른 사람 차례에도 받아요!</p>`],
+   ['짓기', mPic([['road',t.road],['town',t.town],['city',t.city],['card','카드']].map(([k,n],i)=>`<text x="20" y="${26+i*36}" font-size="20" font-family="Jua,sans-serif" fill="#fff" dominant-baseline="central">${n}</text><text x="125" y="${26+i*36}" font-size="23" dominant-baseline="central">${costStr(k)}</text>`).join('')),
+    `<p><b>🔨 짓기</b>를 누르면 뭐가 모자란지 알려 줘요.</p>${mLn('🛤️',`${josa(t.road,'은','는')} 내 길이나 집에 이어서 놓아요.`)}${mLn('🏠',`${josa(t.town,'은','는')} 내 ${t.road} 끝에 지어요. 다른 집 <b>바로 옆 모서리</b>에는 못 지어요.`)}${mLn('🏰',`${josa(t.city,'은','는')} 내 ${josa(t.town,'을','를')} 바꿔서 지어요.`)}`],
+   [`7이 나오면 ${t.robber.e}`, mPic(mT(60,80,44,'🎲 7')+mT(130,80,30,'→')+mHex(215,80,62,3,0)+`<circle cx="215" cy="98" r="28" fill="rgba(20,20,30,.82)"/>`+mT(215,99,36,t.robber.e)),
+    `${mNum(1,'자원이 <b>8장 이상</b>이면 절반을 버려요.')}${mNum(2,`굴린 사람이 ${josa(t.robber.n,'을','를')} 다른 땅으로 옮겨요.`)}${mNum(3,'그 땅 옆에 있는 사람에게서 1장 가져와요.')}<p>${josa(t.robber.n,'이','가')} 있는 땅에서는 자원이 안 나와요.</p>`],
+   ['교환', mPic(mT(95,80,34,r[0].e.repeat(4))+mT(200,80,30,'→')+mT(262,80,44,r[4].e)),
+    `<p>남는 자원을 필요한 자원으로 바꿔요.</p>${mLn('🏦','은행: 같은 것 <b>4장 → 1장</b>')}${mLn('⚓','항구 옆에 집이 있으면 <b>3장</b>이나 <b>2장</b>만 내요. 판 가장자리 동그라미가 항구예요.')}${mLn('🤝','친구에게 바꾸자고 할 수도 있어요.')}`],
+   ['카드', mPic(Object.keys(CARDS).map((k,i)=>`<rect x="${12+i*61}" y="34" width="52" height="80" rx="10" fill="${t.ui.panel}" stroke="${t.ui.accent}" stroke-width="2"/>`+mT(38+i*61,66,28,CARDS[k].e)+mT(38+i*61,98,13,CARDS[k].n)).join('')),
+    Object.keys(CARDS).map(k=>mLn(CARDS[k].e,`<b>${CARDS[k].n}</b> ${cardDesc(k)}`)).join('')+`<p>한 턴에 한 장, 산 다음 턴부터 쓸 수 있어요.</p>`],
+   ['보너스 점수', mPic(mT(160,62,60,'🏆')+mT(160,124,30,'+2점',t.ui.accent)),
+    `${mLn('🛤️',`${josa(t.road,'을','를')} <b>5개 이상</b> 이어서 가장 길면 +2점`)}${mLn('🛡️','수호대 카드를 <b>3번 이상</b> 가장 많이 쓰면 +2점')}<p>더 잘한 사람이 나오면 뺏길 수 있어요.</p>`],
+  ];
+}
+function openManual(p=0){ manPage=p; drawManual(); }
+function drawManual(){
+  const ps=manPages(), [h,pic,body]=ps[manPage], last=manPage===ps.length-1;
+  openSheet('manual',`<h3>📖 ${h}</h3>${pic}<div class="man">${body}</div>
+    <div class="nav"><button class="wide sub" ${manPage?'':'disabled'} onclick="manPage--;drawManual()">◀ 이전</button><span>${manPage+1}/${ps.length}</span>${last?'<button class="wide" onclick="closeManual()">다 봤어요</button>':'<button class="wide" onclick="manPage++;drawManual()">다음 ▶</button>'}</div>
+    ${last?'':'<button class="wide sub" onclick="closeManual()">닫기</button>'}`);
+}
+function closeManual(){ closeSheet(); if (G && !homeOpen) render(); }
+/* help button: what to do right now + the manual page about it */
+function showHelp(){
+  const t=T(); let tip, page=2;
+  if (G.phase==='over') { tip='게임이 끝났어요. <b>결과 보기</b>를 누르면 점수를 볼 수 있어요.'; page=0; }
+  else if (G.phase==='robber' && G.cur===0) { tip=`${josa(t.robber.n,'을','를')} 옮길 땅을 누르세요. 점수가 높은 친구의 집이 많은 땅이 좋아요.`; page=5; }
+  else if (G.phase==='setup') { page=1; tip=G.cur!==0 ? `${josa(P(G.cur).name,'이','가')} 자리를 고르고 있어요. 조금만 기다리세요.`
+    : G.setup.stage==='town' ? `판에서 <b>★</b> 표시를 누르면 ${josa(t.town,'이','가')} 지어져요. 작은 흰 점도 누를 수 있어요.` : `내 ${t.town} 옆의 <b>흰 막대</b>를 누르면 ${josa(t.road,'이','가')} 놓여요.`; }
+  else if (G.cur!==0) tip=`지금은 <b>${P(G.cur).name}</b> 차례예요. 조금 기다리면 내 차례가 와요. 기다리는 동안에도 자원을 받을 수 있어요.`;
+  else if (G.phase==='roll') tip='오른쪽 아래 <b>🎲 굴리기</b>를 누르세요.';
+  else if (G.free>0 || mode) { tip='판에서 <b>반짝이는 흰 표시</b>를 누르세요.'; page=4; }
+  else { const nm={road:t.road,town:t.town,city:t.city,card:'카드'}, ok=['city','town','road','card'].filter(k=>!whyNot(k)); page=4;
+    tip=ok.length ? `지금 지을 수 있어요: <b>${ok.map(k=>nm[k]).join(', ')}</b><br>🔨 짓기를 눌러 보세요.` : '지금은 지을 수 있는 게 없어요. 🔄 교환을 하거나 <b>턴 끝</b>을 누르세요.'; }
+  openSheet('help',`<h3>❓ 지금 할 일</h3><div class="man" style="min-height:0"><p>${tip}</p></div>
+    <button class="wide" onclick="closeManual()">알겠어요</button>
+    <button class="wide sub" onclick="openManual(${page})">📖 이 부분 자세히 보기</button>
+    <button class="wide sub" onclick="openManual(0)">📖 설명서 처음부터</button>`);
 }
 
 /* ---------- input ---------- */
@@ -682,8 +844,8 @@ $('#board').addEventListener('click', ev=>{
 document.addEventListener('click', ev=>{
   const el=ev.target.closest('[data-b]'); if (!el || el.disabled) return;
   const k=el.dataset.b;
-  if (['road','town','city'].includes(k)) { mode = mode===k ? null : k; render(); return; }
-  if (k==='card') { buyCard(0); after(); return; }
+  if (k==='build') { mode=null; render(); showBuild(); return; }
+  if (k==='cancel') { mode=null; render(); return; }
   if (k==='roll') { mode=null; doRoll(); after(); return; }
   if (k==='end') { mode=null; endTurn(); after(); return; }
   if (k==='trade') { mode=null; openTrade(); render(); return; }
@@ -692,8 +854,8 @@ document.addEventListener('click', ev=>{
 });
 
 /* ---------- sheets ---------- */
-function openSheet(kind,html,dismiss=true){ sheetKind=kind; $('#sheetBody').innerHTML=html; $('#sheet').hidden=false; $('#sheet').dataset.d=dismiss?'1':''; $('#sheetBody').scrollTop=0; }
-function closeSheet(){ sheetKind=null; $('#sheet').hidden=true; }
+function openSheet(kind,html,dismiss=true){ sheetKind=kind; $('#sheetBody').innerHTML=html; $('#sheet').hidden=false; $('#sheet').dataset.d=dismiss?'1':''; $('#sheetBody').scrollTop=0; if (PAUSE.includes(kind)) clearTimeout(timer); }
+function closeSheet(){ sheetKind=null; $('#sheet').hidden=true; schedule(); }
 $('#sheet').addEventListener('click', ev=>{ if (ev.target.id==='sheet' && $('#sheet').dataset.d) { closeSheet(); render(); } });
 
 function stepper(id,val){ return `<div class="stp"><button onclick="${id}(-1)">−</button><b>${val}</b><button onclick="${id}(1)">+</button></div>`; }
@@ -784,28 +946,13 @@ function showMenu(){
     <h4>테마 (언제든 바꿀 수 있어요)</h4><div class="opts">${Object.entries(THEMES).map(([k,v])=>`<button class="opt${(G?G.theme:set.theme)===k?' sel':''}" onclick="setTheme('${k}')">${v.icon}<small>${v.name}</small></button>`).join('')}</div>
     <h4>상대 속도</h4><div class="opts">${[['slow','느리게'],['normal','보통'],['fast','빠르게']].map(([k,n])=>`<button class="opt${set.speed===k?' sel':''}" onclick="set.speed='${k}';saveSet();showMenu()">${n}</button>`).join('')}</div>
     <button class="wide sub" onclick="showLog()">📜 기록 보기</button>
-    <button class="wide sub" onclick="showRules()">📖 규칙</button>
+    <button class="wide sub" onclick="openManual(0)">📖 설명서</button>
     <button class="wide sub" onclick="showNew()">새 게임</button>
     <button class="wide sub" onclick="goHome()">처음 화면으로</button>
     <button class="wide" onclick="closeSheet();render()">계속하기</button>`);
 }
 function setTheme(k){ set.theme=k; saveSet(); if (G){ G.theme=k; save(); render(); } applyTheme(); showMenu(); }
 function showLog(){ openSheet('log',`<h3>📜 기록</h3><div class="log">${G.log.slice().reverse().map(s=>`<div>${s}</div>`).join('')}</div><button class="wide sub" onclick="showMenu()">뒤로</button>`); }
-function showRules(){
-  const t=T(), r=t.res;
-  openSheet('rules',`<h3>📖 규칙</h3>
-  <h4>목표</h4><p>먼저 <b>목표 점수</b>(보통 10점)를 채우면 이겨요. 내 차례에 점수가 채워지는 순간 승리!</p>
-  <h4>점수</h4><ul><li>${t.town} 1점, ${t.city} 2점</li><li>가장 긴 ${t.road} (이어진 길 5개 이상, 가장 길게) +2점</li><li>최대 수호대 (🛡️ 카드 3장 이상, 가장 많이) +2점</li><li>🗿 기념탑 카드 1점</li></ul>
-  <h4>준비</h4><p>모두 ${josa(t.town,'과','와')} ${josa(t.road,'을','를')} 한 번씩 놓고, 거꾸로 한 번 더 놓아요. 두 번째 ${t.town} 옆 땅의 자원을 하나씩 받고 시작해요.</p>
-  <h4>내 차례</h4><ul><li>🎲 주사위 2개를 굴려요. 나온 숫자 땅에 붙은 ${josa(t.town,'은','는')} 1장, ${josa(t.city,'은','는')} 2장씩 그 땅의 자원을 받아요.</li>
-  <li>그다음 자유롭게 짓고, 교환하고, 카드를 써요.</li><li>다 했으면 <b>턴 끝</b>.</li></ul>
-  <h4>짓기</h4><ul><li>${t.road}: ${costStr('road')} — 내 길이나 집에 이어서</li><li>${t.town}: ${costStr('town')} — 내 길 끝에, 다른 집과 한 칸 이상 떨어져서</li><li>${t.city}: ${costStr('city')} — 내 ${josa(t.town,'을','를')} 업그레이드</li><li>카드: ${costStr('card')} — 뽑기</li></ul>
-  <h4>7이 나오면 ${t.robber.e}</h4><p>카드가 8장 이상인 사람은 절반을 버려요. 굴린 사람이 ${josa(t.robber.n,'을','를')} 다른 땅으로 옮기면 그 땅은 자원이 안 나오고, 그 땅에 붙은 사람에게서 한 장을 가져와요.</p>
-  <h4>교환</h4><p>은행은 같은 자원 4장 → 원하는 1장. 바닷가 항구 옆에 지으면 3:1, 자원 그림 항구는 그 자원 2:1. 친구(AI)에게 직접 제안할 수도 있어요.</p>
-  <h4>카드</h4><ul>${Object.keys(CARDS).map(k=>`<li>${CARDS[k].e} <b>${CARDS[k].n}</b>: ${cardDesc(k)}</li>`).join('')}</ul>
-  <p style="color:var(--muted);font-size:12px">이 테마의 자원: ${r.map(x=>x.e+' '+x.n).join(', ')}</p>
-  <button class="wide sub" onclick="${homeOpen?'closeSheet()':'showMenu()'}">닫기</button>`);
-}
 function showNew(){
   const draw=()=>openSheet('new',`<h3>새 게임</h3>
     <h4>테마</h4><div class="opts">${Object.entries(THEMES).map(([k,v])=>`<button class="themeCard${set.theme===k?' sel':''}" onclick="set.theme='${k}';applyNewTheme()"><span class="e">${v.icon}</span>${v.name}<small>${v.desc}</small></button>`).join('')}</div>
@@ -827,7 +974,8 @@ function goHome(){
 }
 $('#menuBtn').onclick=showMenu;
 $('#newBtn').onclick=showNew;
-$('#rulesBtn').onclick=showRules;
+$('#rulesBtn').onclick=()=>openManual(0);
+$('#helpBtn').onclick=showHelp;
 $('#contBtn').onclick=()=>{ if (G) set.theme=G.theme; showGame(); };
 $('#ver').textContent=APP_VERSION;
 
