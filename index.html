@@ -226,7 +226,12 @@ body{font-size:17px}
 
 <script>
 'use strict';
-const APP_VERSION = 'v2';
+const APP_VERSION = 'v3';
+const CHANGES = [
+  ['v3','2026-11-26','버튼을 빨리 두 번 눌러도 한 번만 눌려요 · 거래로 자원이 마이너스가 되던 문제 · 남은 길이 없을 때 길 닦기 카드가 사라지던 문제 · 버릴 때 "알아서 고르기" · 하던 게임이 있으면 새 게임 전에 한 번 더 물어봐요 · 저장 보호'],
+  ['v2','2026-11-24','그림 설명서와 ❓ 도움말 · 화면을 크고 단순하게'],
+  ['v1','2026-11-23','첫 버전'],
+];
 const KEY = 'hex-pioneers-v1';
 
 /* ---------- themes: only names, emoji and colors change; rules are the same ---------- */
@@ -598,14 +603,23 @@ function aiStep(){
   else if (G.phase==='main') { if (!aiAct(p)) { log(`${P(p).name} 차례 끝`); endTurn(); } }
   after();
 }
-const PAUSE=['manual','help','menu','log','new','players']; // the game waits while these are open
+const PAUSE=['manual','help','menu','log','new','players','changes']; // the game waits while these are open
 function schedule(){
   clearTimeout(timer);
   if (!G || homeOpen || G.phase==='over' || PAUSE.includes(sheetKind)) return;
   const need = G.phase==='discard' ? G.pending.some(i=>P(i).ai) : P(G.cur).ai;
   if (need) timer=setTimeout(aiStep, SPEEDS[set.speed]||600);
 }
-function save(){ try{ localStorage.setItem(KEY, JSON.stringify(G)); }catch(e){} }
+const SAVE_V=1;
+function save(){ try{ const old=localStorage.getItem(KEY); if (old) localStorage.setItem(KEY+'-prev',old); localStorage.setItem(KEY, JSON.stringify(G)); }catch(e){} }
+function migrate(x){
+  if (!x || typeof x!=='object') return null;
+  if (x.v===1 && Array.isArray(x.players)) { x.roadLens=x.roadLens||x.players.map(()=>0); x.ptrades=x.ptrades||{}; x.vic=x.vic||[]; x.trades=x.trades||0; }
+  const ok = x.v===SAVE_V && Array.isArray(x.players) && x.players.length>=2 && Array.isArray(x.hex) && x.hex.length===19
+    && Array.isArray(x.vOwn) && x.vOwn.length===NV && Array.isArray(x.eOwn) && x.eOwn.length===NE && THEMES[x.theme];
+  return ok ? x : null;
+}
+function loadSave(){ for (const k of [KEY, KEY+'-prev']) { try { const x=migrate(JSON.parse(localStorage.getItem(k)||'null')); if (x) return x; } catch(e){} } return null; }
 function after(){ save(); render(); schedule(); }
 
 /* ---------- rendering ---------- */
@@ -714,7 +728,7 @@ function renderOpps(){
 function renderActions(){
   const my=G.cur===0 && G.phase==='main' && G.free===0;
   const can=['road','town','city','card'].some(k=>!whyNot(k));
-  const pl=P(0), cardOk=G.cur===0 && !G.played && G.free===0 && pl.cards.some(c=>!c.fresh && c.k!=='vp' && (G.phase==='main'||(c.k==='knight'&&G.phase==='roll')));
+  const pl=P(0), cardOk=G.cur===0 && !G.played && G.free===0 && pl.cards.some(c=>!c.fresh && c.k!=='vp' && !(c.k==='road' && (pl.left.road<1 || !validRoads(0).length)) && (G.phase==='main'||(c.k==='knight'&&G.phase==='roll')));
   let main;
   if (G.phase==='over') main=`<button class="btn main" data-b="result">결과 보기</button>`;
   else if (mode) main=`<button class="btn" data-b="cancel">✕ 취소</button>`;
@@ -826,6 +840,14 @@ function showHelp(){
 }
 
 /* ---------- input ---------- */
+/* one tap = one action: a second tap within 350ms (a double tap landing on whatever just appeared under the finger) is ignored, except on +/- steppers */
+let lastTap=0;
+document.addEventListener('click', ev=>{
+  const now=Date.now();
+  if (ev.target.closest && ev.target.closest('[data-rep]')) { lastTap=now; return; }
+  if (now-lastTap<350) { ev.stopPropagation(); ev.preventDefault(); return; }
+  lastTap=now;
+}, true);
 $('#board').addEventListener('click', ev=>{
   if (!G) return;
   const tg=targets(); if (!tg.v.size && !tg.e.size && !tg.h.size) return;
@@ -855,14 +877,15 @@ document.addEventListener('click', ev=>{
 
 /* ---------- sheets ---------- */
 function openSheet(kind,html,dismiss=true){ sheetKind=kind; $('#sheetBody').innerHTML=html; $('#sheet').hidden=false; $('#sheet').dataset.d=dismiss?'1':''; $('#sheetBody').scrollTop=0; if (PAUSE.includes(kind)) clearTimeout(timer); }
-function closeSheet(){ sheetKind=null; $('#sheet').hidden=true; schedule(); }
+function closeSheet(){ newConfirm=false; sheetKind=null; $('#sheet').hidden=true; schedule(); }
 $('#sheet').addEventListener('click', ev=>{ if (ev.target.id==='sheet' && $('#sheet').dataset.d) { closeSheet(); render(); } });
 
-function stepper(id,val){ return `<div class="stp"><button onclick="${id}(-1)">−</button><b>${val}</b><button onclick="${id}(1)">+</button></div>`; }
+function stepper(id,val){ return `<div class="stp"><button data-rep onclick="${id}(-1)">−</button><b>${val}</b><button data-rep onclick="${id}(1)">+</button></div>`; }
 
 function openTrade(){ M={tab:'bank',give:-1,get:-1,offer:[0,0,0,0,0],want:[0,0,0,0,0],resp:null}; drawTrade(); }
 function drawTrade(){
   const t=T(), res=P(0).res;
+  M.offer=M.offer.map((c,r)=>Math.min(c,res[r]));
   let h=`<h3>🔄 교환</h3><div class="tabs"><button class="opt${M.tab==='bank'?' sel':''}" onclick="M.tab='bank';drawTrade()">은행 · 항구</button><button class="opt${M.tab==='ai'?' sel':''}" onclick="M.tab='ai';M.resp=null;drawTrade()">친구와 거래</button></div>`;
   if (M.tab==='bank') {
     h+=`<h4>줄 자원 (가진 수 / 필요한 수)</h4><div class="opts five">`+[0,1,2,3,4].map(r=>{ const q=ratio(0,r);
@@ -887,6 +910,7 @@ function bankTrade(){ const q=ratio(0,M.give); P(0).res[M.give]-=q; P(0).res[M.g
   if (P(0).res[M.give]<ratio(0,M.give)) M.give=-1; after(); drawTrade(); }
 function propose(){ M.resp=G.players.map((_,i)=>i).filter(i=>i>0).map(i=>({i,ok:aiAccepts(i,M.offer,M.want)})); drawTrade(); }
 function doPTrade(i){
+  if (M.offer.some((c,r)=>c>P(0).res[r]) || M.want.some((c,r)=>c>P(i).res[r])) { M.resp=null; drawTrade(); return; }
   for (let r=0;r<5;r++){ P(0).res[r]-=M.offer[r]; P(i).res[r]+=M.offer[r]; P(i).res[r]-=M.want[r]; P(0).res[r]+=M.want[r]; }
   G.ptrades[i]=(G.ptrades[i]||0)+1;
   log(`${josa(P(i).name,'과','와')} 거래: ${resStr(M.offer)} → ${resStr(M.want)}`);
@@ -898,8 +922,9 @@ function showCards(){
   let h=`<h3>🎴 내 카드</h3>`;
   if (!pl.cards.length) h+=`<p style="color:var(--muted)">아직 카드가 없어요. ${costStr('card')}로 살 수 있어요.</p>`;
   pl.cards.forEach((c,i)=>{
-    const ok=canAny && !c.fresh && c.k!=='vp' && (G.phase==='main' || (c.k==='knight' && G.phase==='roll'));
-    const why=c.k==='vp'?'자동 점수':c.fresh?'다음 턴부터':G.played?'이번 턴엔 사용함':'';
+    const noRoad=c.k==='road' && (P(0).left.road<1 || !validRoads(0).length);
+    const ok=canAny && !c.fresh && c.k!=='vp' && !noRoad && (G.phase==='main' || (c.k==='knight' && G.phase==='roll'));
+    const why=c.k==='vp'?'자동 점수':c.fresh?'다음 턴부터':G.played?'이번 턴엔 사용함':noRoad?'놓을 자리 없음':'';
     h+=`<div class="cardrow"><span class="e">${CARDS[c.k].e}</span><div><b>${CARDS[c.k].n}</b><small>${cardDesc(c.k)}</small></div>${ok?`<button onclick="useCard(${i})">쓰기</button>`:`<small style="flex:none">${why}</small>`}</div>`;
   });
   h+=`<p style="font-size:12px;color:var(--muted)">카드는 한 턴에 한 장만 쓸 수 있고, 산 턴에는 못 써요. 남은 카드 ${G.deck.length}장</p><button class="wide sub" onclick="closeSheet();render()">닫기</button>`;
@@ -924,7 +949,9 @@ function showDiscard(){
   const draw=()=>{ const t=T(), res=P(0).res, n=G.need[0], s=sum(M.sel);
     openSheet('discard',`<h3>${t.robber.e} 카드 ${n}장을 버리세요</h3><p style="color:var(--muted);margin-top:0">8장 이상 가지고 있으면 7이 나왔을 때 절반을 버려야 해요.</p>`+
       [0,1,2,3,4].map(r=>`<div class="step"><div class="e">${t.res[r].e}</div><div style="color:var(--muted)">${res[r]}장 있음</div>${stepper(`dSel.bind(null,${r})`,M.sel[r])}</div>`).join('')+
-      `<button class="wide" ${s===n?'':'disabled'} onclick="dDone()">${s}/${n} 버리기</button>`,false); };
+      `<button class="wide sub" onclick="dAuto()">🤖 알아서 고르기</button><button class="wide" ${s===n?'':'disabled'} onclick="dDone()">${s}/${n} 버리기</button>`,false); };
+  window.dAuto=()=>{ const left=P(0).res.slice(); M.sel=[0,0,0,0,0];
+    for (let k=0;k<G.need[0];k++){ let r=0; for (let x=1;x<5;x++) if (left[x]>left[r]) r=x; left[r]--; M.sel[r]++; } draw(); };
   window.dSel=(r,d)=>{ M.sel[r]=Math.max(0,Math.min(P(0).res[r],M.sel[r]+d)); if (sum(M.sel)>G.need[0]) M.sel[r]--; draw(); };
   window.dDone=()=>{ M.sel.forEach((c,r)=>P(0).res[r]-=c); log(`내가 ${resStr(M.sel)} 버렸어요`); discardDone(0); closeSheet(); after(); };
   draw();
@@ -949,17 +976,21 @@ function showMenu(){
     <button class="wide sub" onclick="openManual(0)">📖 설명서</button>
     <button class="wide sub" onclick="showNew()">새 게임</button>
     <button class="wide sub" onclick="goHome()">처음 화면으로</button>
+    <button class="wide sub" onclick="showChanges()">📝 업데이트 기록 · ${APP_VERSION}</button>
     <button class="wide" onclick="closeSheet();render()">계속하기</button>`);
 }
 function setTheme(k){ set.theme=k; saveSet(); if (G){ G.theme=k; save(); render(); } applyTheme(); showMenu(); }
 function showLog(){ openSheet('log',`<h3>📜 기록</h3><div class="log">${G.log.slice().reverse().map(s=>`<div>${s}</div>`).join('')}</div><button class="wide sub" onclick="showMenu()">뒤로</button>`); }
+let newConfirm=false;
+function startNew(){ if (G && G.phase!=='over' && !newConfirm) { newConfirm=true; showNew(); return; } newConfirm=false; saveSet(); newGame(set); }
+function showChanges(){ openSheet('changes','<h3>📝 업데이트 기록</h3>'+CHANGES.map(([v,d,t])=>`<div class="cardrow"><div><b>${v}</b> <small style="display:inline">${d}</small><small>${t}</small></div></div>`).join('')+`<button class="wide sub" onclick="${homeOpen?'closeSheet()':'showMenu()'}">닫기</button>`); }
 function showNew(){
   const draw=()=>openSheet('new',`<h3>새 게임</h3>
     <h4>테마</h4><div class="opts">${Object.entries(THEMES).map(([k,v])=>`<button class="themeCard${set.theme===k?' sel':''}" onclick="set.theme='${k}';applyNewTheme()"><span class="e">${v.icon}</span>${v.name}<small>${v.desc}</small></button>`).join('')}</div>
     <h4>상대 AI</h4><div class="opts">${[1,2,3].map(n=>`<button class="opt${set.ai===n?' sel':''}" onclick="set.ai=${n};showNew()">${n}명</button>`).join('')}</div>
     <h4>난이도</h4><div class="opts">${[['easy','쉬움'],['normal','보통'],['hard','어려움']].map(([k,n])=>`<button class="opt${set.diff===k?' sel':''}" onclick="set.diff='${k}';showNew()">${n}</button>`).join('')}</div>
     <h4>목표 점수</h4><div class="opts">${[8,10,12].map(n=>`<button class="opt${set.target===n?' sel':''}" onclick="set.target=${n};showNew()">${n}점<small>${n===8?'짧게':n===10?'기본':'길게'}</small></button>`).join('')}</div>
-    <button class="wide" onclick="saveSet();newGame(set)">시작!</button>`);
+    ${newConfirm?'<p style="color:var(--accent);margin-bottom:0">⚠️ 하던 게임은 지워져요.</p>':''}<button class="wide" onclick="startNew()">${newConfirm?'그래도 새로 시작':'시작!'}</button>`);
   draw();
 }
 function paintTheme(t){ const s=document.documentElement.style; s.setProperty('--bg',t.ui.bg); s.setProperty('--panel',t.ui.panel); s.setProperty('--accent',t.ui.accent); $('#homeLogo').textContent=t.icon; }
@@ -977,9 +1008,11 @@ $('#newBtn').onclick=showNew;
 $('#rulesBtn').onclick=()=>openManual(0);
 $('#helpBtn').onclick=showHelp;
 $('#contBtn').onclick=()=>{ if (G) set.theme=G.theme; showGame(); };
-$('#ver').textContent=APP_VERSION;
+$('#ver').innerHTML=`<button style="font-size:14px;color:var(--muted);padding:12px 16px;min-height:48px" onclick="showChanges()">${APP_VERSION} · 업데이트 기록</button>`;
 
-try { const s=JSON.parse(localStorage.getItem(KEY)||'null'); if (s && s.v===1 && s.players) G=s; } catch(e){}
+G=loadSave();
+document.addEventListener('visibilitychange', ()=>{ if (!G) return; if (document.hidden) { save(); clearTimeout(timer); } else schedule(); });
+addEventListener('pagehide', ()=>{ if (G) save(); });
 goHome();
 if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script>
